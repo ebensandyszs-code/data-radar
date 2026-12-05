@@ -3,103 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d19">
+<meta name="theme-color" content="#070b16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Data Radar">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Data Radar</title>
+<title>Data Radar 2.0</title>
 <style>
-:root{color-scheme:dark;--bg:#080d19;--panel:#101a2b;--panel2:#142139;--line:#263650;--muted:#91a2bb;--text:#eef5ff;--cyan:#39d8ff;--purple:#a78bfa;--red:#ff637d;--orange:#ffb454;--green:#4adea5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#172d4d 0,#080d19 55%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-header{padding:22px 18px 14px;display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}
-.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border:1px solid #28516d;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#163c57,#171d3c);font-size:22px;box-shadow:0 0 24px #25c8ff22}
-h1{font-size:20px;margin:0;letter-spacing:.4px}.sub{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:1.5px}
-.status{font-size:11px;color:var(--green);border:1px solid #28654f;background:#103126;padding:7px 10px;border-radius:30px;white-space:nowrap}
-main{max-width:760px;margin:auto;padding:0 14px 36px}.notice{border:1px solid #67512c;background:#2a2113;color:#f5d49c;padding:11px 13px;border-radius:13px;font-size:12px;line-height:1.45;margin:5px 0 15px}
-.card{background:linear-gradient(160deg,#111e32,#0d1626);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 12px 35px #0003}
-.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:1.6px;text-transform:uppercase}.selected{font-size:14px;font-weight:700;margin-top:5px}
-.pill{font-size:11px;padding:6px 9px;border-radius:20px;background:#172b42;color:#a8dfff;border:1px solid #294a68}
-.radar{height:300px;position:relative;overflow:hidden;margin:8px 0 0;background:radial-gradient(circle at center,#11243b55 0,transparent 60%)}
-.rings{position:absolute;inset:0;display:grid;place-items:center}.ring{position:absolute;border:1px dashed #52708b55;border-radius:50%;aspect-ratio:1}.r1{width:48%}.r2{width:72%}.r3{width:96%}
-.radar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.node{position:absolute;transform:translate(-50%,-50%);width:90px;text-align:center;border:0;background:transparent;color:var(--text);padding:0;cursor:pointer}
-.nodebubble{width:48px;height:48px;border-radius:50%;margin:auto;display:grid;place-items:center;background:#13243a;border:2px solid var(--cyan);box-shadow:0 0 18px #32d7ff24;font-size:19px}
-.node.blocked .nodebubble{border-color:#718096;color:#718096;box-shadow:none}
-.nodename{font-size:10px;font-weight:700;margin-top:5px;white-space:nowrap;text-shadow:0 2px 5px #000}
-.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:110px;z-index:2}
-.phone{width:65px;height:65px;border-radius:20px;margin:auto;display:grid;place-items:center;font-size:28px;background:linear-gradient(145deg,#165879,#332c67);border:1px solid #50c9ff88;box-shadow:0 0 30px #28c8ff33}
-.center strong{display:block;font-size:11px;margin-top:8px}.center small{color:var(--muted);font-size:9px}
-.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.legend span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
-.apps{display:flex;gap:10px;overflow-x:auto;padding:12px 1px 4px;scrollbar-width:none}.app{min-width:145px;text-align:left;background:#111e32;border:1px solid var(--line);border-radius:15px;padding:11px;color:var(--text);display:flex;gap:9px;align-items:center}.app.active{border-color:var(--cyan);box-shadow:0 0 0 1px #39d8ff33}.appicon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:#26385a}.app b{display:block;font-size:12px}.app small{color:var(--muted);font-size:10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat{background:#0d1728;border:1px solid var(--line);border-radius:14px;padding:12px}.stat strong{display:block;font-size:20px}.stat span{font-size:10px;color:var(--muted)}
-.dest{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #23334a}.dest:last-child{border:0}.desticon{width:39px;height:39px;border-radius:12px;background:#1a2b43;display:grid;place-items:center;font-size:17px;flex-shrink:0}.destinfo{min-width:0;flex:1}.destinfo b{font-size:13px}.destinfo small{display:block;color:var(--muted);font-size:10px;margin-top:4px;overflow-wrap:anywhere}.tag{font-size:9px;border-radius:20px;padding:5px 7px;background:#202e43;color:#b9c9dc;margin:3px 3px 0 0;display:inline-block}.blockedtag{color:#a7b2c2;background:#26303d}
-button{font:inherit}.action{border:1px solid #31506e;background:#142b43;color:#d9f3ff;border-radius:12px;padding:9px 11px;font-size:11px;font-weight:700}.action.danger{border-color:#743c4b;background:#3a1b29;color:#ffb1bf}
-footer{color:#72839a;text-align:center;font-size:10px;padding:15px}
-.modalback{position:fixed;inset:0;background:#020611c9;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:10}.modal{width:min(100%,560px);background:#111d30;border:1px solid #344b68;border-radius:22px 22px 18px 18px;padding:20px;max-height:85vh;overflow:auto}.modal h2{font-size:18px;margin:0 0 5px}.modal p{font-size:12px;color:var(--muted);line-height:1.5}.close{float:right;background:#26364c;border:0;color:white;border-radius:20px;padding:7px 11px}
-@media(min-width:600px){.radar{height:360px}.nodebubble{width:55px;height:55px}.node{width:110px}.nodename{font-size:11px}}
+:root{color-scheme:dark;--bg:#070b16;--panel:#10182a;--panel2:#0c1323;--line:#24324b;--muted:#91a0ba;--cyan:#42d9ff;--purple:#9b7bff;--green:#4ee0a0;--amber:#ffc66d;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18264b 0%,var(--bg) 55%);color:#eef4ff;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 2px 20px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#173d68,#39236a);display:grid;place-items:center;border:1px solid #3b6b9b;box-shadow:0 0 25px #2b9ed633;font-size:22px}.brand h1{font-size:19px;margin:0;letter-spacing:.4px}.brand small{color:var(--muted);display:block;margin-top:3px;font-size:11px;letter-spacing:1.5px}.pill{font-size:11px;border:1px solid #31506b;color:var(--cyan);border-radius:99px;padding:7px 10px}
+.notice{background:#302413;border:1px solid #73552b;color:#ffd99a;padding:11px 12px;border-radius:12px;font-size:12px;line-height:1.45;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:linear-gradient(160deg,#131e33,#0d1424);border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0}.wide{grid-column:1/-1}.label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.2px}.big{font-size:27px;font-weight:700;margin-top:8px}.sub{font-size:11px;color:var(--muted);margin-top:4px}.cyan{color:var(--cyan)}.purple{color:var(--purple)}.green{color:var(--green)}.amber{color:var(--amber)}
+.radar{height:190px;position:relative;display:grid;place-items:center;overflow:hidden}.ring{position:absolute;border:1px solid #285273;border-radius:50%;width:160px;height:160px;box-shadow:0 0 22px #1cbde51c,inset 0 0 22px #1cbde512}.ring.r2{width:120px;height:120px;border-color:#55418b}.ring.r3{width:80px;height:80px;border-color:#276b83}.core{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#4de4ff,#245b9a 65%,#14223d);box-shadow:0 0 28px #42d9ff88;z-index:1}.dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.d1{top:24px;left:calc(50% + 48px)}.d2{bottom:35px;left:calc(50% - 65px);background:var(--purple);box-shadow:0 0 12px var(--purple)}.d3{top:78px;left:calc(50% - 85px);background:var(--green);box-shadow:0 0 12px var(--green)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.sectionhead h2{font-size:14px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #34506f;background:#14233a;color:#eaf5ff;border-radius:11px;padding:10px 12px;font-size:12px;font-weight:600}.btn.primary{background:linear-gradient(100deg,#164b70,#392c70);border-color:#4a7eaa}.btn.danger{border-color:#78404c;color:#ffb4bf;background:#281923}
+.event{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #202c42}.event:last-child{border:0}.doticon{width:30px;height:30px;border-radius:10px;background:#182a43;display:grid;place-items:center;flex:none}.event strong{font-size:12px;display:block}.event small{color:var(--muted);font-size:11px;line-height:1.4}.tag{font-size:10px;padding:4px 7px;border-radius:99px;background:#182c3b;color:var(--cyan);margin-left:auto;white-space:nowrap}
+.bar{height:7px;background:#1b2940;border-radius:9px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--cyan),var(--purple));border-radius:9px}
+footer{text-align:center;color:#74839d;font-size:10px;line-height:1.5;margin:20px 8px 0}
+.modal{display:none;position:fixed;inset:0;background:#020611dd;z-index:5;padding:20px;align-items:flex-end}.modal.show{display:flex}.sheet{background:#111c30;border:1px solid #38506f;border-radius:20px;padding:18px;width:100%;max-width:520px;margin:auto}.sheet h3{margin:0 0 10px}.sheet p{color:#b4c2d8;font-size:13px;line-height:1.5}.sheet input{width:100%;background:#091120;color:white;border:1px solid #344763;border-radius:10px;padding:12px;margin:6px 0 12px}
+@media(min-width:650px){body{max-width:680px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}.wide{grid-column:span 4}.half{grid-column:span 2}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">⌁</div><div><h1>DATA RADAR</h1><div class="sub">PERSONAL PRIVACY CONSOLE</div></div></div><div class="status">● DEMO MODE</div></header>
-<main>
-<div class="notice"><b>Demo data only.</b> This prototype illustrates the experience using sample endpoints. iOS does not let a normal webpage inspect other apps' network traffic or block their connections.</div>
-<section class="card">
- <div class="cardhead"><div><div class="eyebrow">Network overview</div><div class="selected" id="appTitle">SocialGram data flow</div></div><span class="pill" id="endpointCount">4 endpoints</span></div>
- <div class="radar" id="radar"><div class="rings"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i></div><svg id="lines" viewBox="0 0 360 300" preserveAspectRatio="none"></svg><div class="center"><div class="phone" id="centerIcon">◎</div><strong id="centerName">SocialGram</strong><small>THIS DEVICE</small></div></div>
- <div class="legend"><span><i class="dot" style="background:#a78bfa"></i> Location</span><span><i class="dot" style="background:#ff637d"></i> Ad profile</span><span><i class="dot" style="background:#ffb454"></i> Analytics</span><span><i class="dot" style="background:#f472b6"></i> Contacts</span></div>
-</section>
-<section class="card"><div class="eyebrow">Choose an app to inspect</div><div class="apps" id="apps"></div></section>
-<div class="stats"><div class="stat"><strong id="total">4</strong><span>ENDPOINTS</span></div><div class="stat"><strong id="blocked">0</strong><span>DEMO BLOCKS</span></div><div class="stat"><strong id="types">3</strong><span>DATA TYPES</span></div></div>
-<section class="card"><div class="cardhead"><div><div class="eyebrow">Observed destinations</div><div class="selected">Companies & services</div></div><span class="pill">Tap to inspect</span></div><div id="destinations"></div></section>
-<footer>DATA RADAR • Privacy starts with visibility<br>Prototype runs locally in your browser. No data is sent anywhere.</footer>
-</main>
-<div class="modalback" id="back"><div class="modal"><button class="close" onclick="closeModal()">Close</button><div class="eyebrow">Destination details</div><h2 id="modalName"></h2><div id="modalDomain" class="eyebrow"></div><div id="modalTags"></div><p id="modalExplain"></p><button class="action danger" id="toggle" onclick="toggleBlock()">Block in demo</button><p><b>Important:</b> This button changes only the prototype's display state. It does not block network traffic on your iPhone.</p></div></div>
+<header><div class="brand"><div class="logo">⌁</div><div><h1>DATA RADAR</h1><small>PRIVACY COMMAND CENTER · 2.0</small></div></div><div class="pill">LOCAL MODE</div></header>
+<div class="notice"><b>Demo / device-local dashboard.</b> This web app does not inspect other iPhone apps, capture system network traffic, or block connections. The sample activity below is illustrative. Events you add are saved on this device only.</div>
+<div class="grid">
+ <div class="card"><div class="label">Recorded events</div><div class="big cyan" id="eventCount">3</div><div class="sub">Local activity log</div></div>
+ <div class="card"><div class="label">Risk indicators</div><div class="big amber" id="riskCount">2</div><div class="sub">Illustrative sample flags</div></div>
+ <div class="card half wide"><div class="label">Network overview</div><div class="radar"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"></div><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></div><div class="sub" style="text-align:center">Visual concept only · no live packet capture</div></div>
+ <div class="card"><div class="label">Sample app sources</div><div class="big purple">03</div><div class="sub">Illustrative profiles</div></div>
+ <div class="card"><div class="label">Protection mode</div><div class="big amber" style="font-size:20px">Preview</div><div class="sub">No system blocking</div></div>
+</div>
+<div class="sectionhead"><h2>Privacy risk analyser</h2><span>Educational checks</span></div>
+<div class="card">
+ <div class="event"><div class="doticon">📍</div><div><strong>Location access</strong><small>Review whether each app needs location access, and whether “While Using” is sufficient.</small></div><span class="tag">REVIEW</span></div>
+ <div class="event"><div class="doticon">📇</div><div><strong>Contacts permission</strong><small>Only grant contacts access when a feature genuinely requires it.</small></div><span class="tag">REVIEW</span></div>
+ <div class="event"><div class="doticon">📊</div><div><strong>Tracking & analytics</strong><small>Review App Tracking Transparency choices and each app’s privacy details.</small></div><span class="tag">INFO</span></div>
+ <div class="actions" style="margin-top:12px"><button class="btn primary" onclick="showTips()">View iPhone privacy settings</button></div>
+</div>
+<div class="sectionhead"><h2>Local event history</h2><span id="lastUpdated">Saved on this device</span></div>
+<div class="card" id="eventList"></div>
+<div class="actions" style="margin-top:12px"><button class="btn primary" onclick="addEvent()">＋ Add a local note</button><button class="btn" onclick="exportLog()">Export log</button><button class="btn danger" onclick="clearLog()">Clear log</button></div>
+<div class="sectionhead"><h2>Data usage</h2><span>Not available to this web app</span></div>
+<div class="card"><div class="label">iOS cellular / Wi-Fi usage</div><div class="sub" style="margin-top:8px">Safari web apps cannot read total iPhone data usage. Check Settings → Cellular for per-app cellular usage.</div><div class="bar"><i style="width:36%"></i></div><div class="sub">Illustrative visual only — not a measured usage figure.</div></div>
+<footer>DATA RADAR 2.0 · Privacy starts with visibility.<br>Local notes stay in this browser's storage. No server account is used.</footer>
+<div class="modal" id="modal"><div class="sheet"><h3 id="modalTitle">Information</h3><p id="modalText"></p><input id="noteInput" placeholder="Write a short local note" style="display:none"><div class="actions"><button class="btn primary" id="modalAction">OK</button><button class="btn" onclick="closeModal()">Close</button></div></div></div>
 <script>
-const C={location:["Precise Location","#a78bfa","⌖"],ad:["Ad Profile & IDFA","#ff637d","◉"],analytics:["Usage & Diagnostics","#ffb454","▥"],contacts:["Contacts / Social Graph","#f472b6","♧"]};
-const data=[
-{name:"SocialGram",icon:"◎",color:"#ec4899",dest:[
-["Meta Ads","an.facebook.com","United States",["ad","location","contacts"],"May support advertising measurement and profile building. The actual data shared depends on app permissions and configuration."],
-["Google Firebase","app-measurement.com","United States",["analytics"],"May collect app measurement or diagnostics events, depending on the SDK setup."],
-["AppsFlyer","launches.appsflyer.com","Israel",["ad"],"Attribution services can help an app measure which campaign led to an install or action."],
-["Amazon AWS","s3.amazonaws.com","United States",["location"],"A cloud hosting domain. Its presence alone does not prove that precise location is sent."]
-]},
-{name:"QuickRide",icon:"🚗",color:"#3b82f6",dest:[
-["Mapbox","events.mapbox.com","United States",["location","analytics"],"Mapping services may process location-related events to provide maps or route features."],
-["Braze","sdk.iad-01.braze.com","United States",["ad","analytics"],"Customer engagement services can support analytics and promotional messaging."],
-["DoubleClick","stats.g.doubleclick.net","United States",["ad"],"An advertising-related domain. Its presence alone does not establish which identifiers are shared."]
-]},
-{name:"FlashShop",icon:"🛍",color:"#f59e0b",dest:[
-["ByteDance Ads","analytics.tiktok.com","Singapore / China",["ad","analytics"],"An analytics or advertising endpoint may receive events configured by the app publisher."],
-["Criteo","gum.criteo.com","France",["ad"],"Advertising technology can support campaign measurement and retargeting."]
-]}];
-let current=0,selected=null;
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function render(){
- const a=data[current], blocked=a.dest.filter(d=>d[5]).length;
- document.getElementById("appTitle").textContent=a.name+" data flow";document.getElementById("endpointCount").textContent=a.dest.length+" endpoints";
- document.getElementById("centerName").textContent=a.name;document.getElementById("centerIcon").textContent=a.icon;
- document.getElementById("total").textContent=a.dest.length;document.getElementById("blocked").textContent=blocked;
- document.getElementById("types").textContent=new Set(a.dest.flatMap(d=>d[3])).size;
- document.getElementById("apps").innerHTML=data.map((x,i)=>`<button class="app ${i===current?'active':''}" onclick="selectApp(${i})"><span class="appicon">${x.icon}</span><span><b>${x.name}</b><small>${x.dest.length} sample endpoints</small></span></button>`).join("");
- document.getElementById("destinations").innerHTML=a.dest.map((d,i)=>`<div class="dest" onclick="openModal(${i})"><div class="desticon">${d[5]?'⛨':'⌘'}</div><div class="destinfo"><b>${esc(d[0])} ${d[5]?'<span class="tag blockedtag">DEMO BLOCKED</span>':''}</b><small>${esc(d[1])} · ${esc(d[2])}</small><div>${d[3].map(t=>`<span class="tag" style="color:${C[t][1]}">${C[t][0]}</span>`).join("")}</div></div><span style="color:#91a2bb">›</span></div>`).join("");
- drawRadar();
-}
-function drawRadar(){
- const a=data[current],svg=document.getElementById("lines");svg.innerHTML="";
- const radar=document.getElementById("radar"),w=radar.clientWidth,h=radar.clientHeight,cx=w/2,cy=h/2,r=Math.min(w,h)*.36;
- a.dest.forEach((d,i)=>{let ang=(Math.PI*2*i/a.dest.length)-Math.PI/2,x=cx+Math.cos(ang)*r,y=cy+Math.sin(ang)*r;
- let line=document.createElementNS("http://www.w3.org/2000/svg","line");line.setAttribute("x1",cx);line.setAttribute("y1",cy);line.setAttribute("x2",x);line.setAttribute("y2",y);line.setAttribute("stroke",d[5]?"#64748b":C[d[3][0]][1]);line.setAttribute("stroke-width","2");line.setAttribute("stroke-dasharray",d[5]?"5 5":"none");line.setAttribute("opacity",".8");svg.appendChild(line);
- let node=document.createElement("button");node.className="node"+(d[5]?" blocked":"");node.style.left=(x/w*100)+"%";node.style.top=(y/h*100)+"%";node.innerHTML=`<div class="nodebubble">${d[5]?'⛨':'▦'}</div><div class="nodename">${esc(d[0])}</div>`;node.onclick=()=>openModal(i);radar.appendChild(node);
- });
-}
-function selectApp(i){current=i;document.querySelectorAll(".node").forEach(n=>n.remove());render()}
-function openModal(i){selected=i;let d=data[current].dest[i];document.getElementById("modalName").textContent=d[0];document.getElementById("modalDomain").textContent=d[1]+" · "+d[2];document.getElementById("modalTags").innerHTML=d[3].map(t=>`<span class="tag" style="color:${C[t][1]}">${C[t][0]}</span>`).join("");document.getElementById("modalExplain").textContent=d[4];document.getElementById("toggle").textContent=d[5]?"Remove demo block":"Block in demo";document.getElementById("back").style.display="flex"}
-function closeModal(){document.getElementById("back").style.display="none"}
-function toggleBlock(){data[current].dest[selected][5]=!data[current].dest[selected][5];closeModal();document.querySelectorAll(".node").forEach(n=>n.remove());render()}
-window.addEventListener("resize",()=>{document.querySelectorAll(".node").forEach(n=>n.remove());drawRadar()});
+const samples=[
+ {icon:"📍",title:"Location permission reminder",detail:"Sample reminder: review an app's location permission in iPhone Settings.",time:"Example"},
+ {icon:"📊",title:"Tracking choice reminder",detail:"Sample reminder: review tracking permission under Privacy & Security.",time:"Example"},
+ {icon:"📇",title:"Contacts access reminder",detail:"Sample reminder: check whether an app still needs contacts access.",time:"Example"}
+];
+let events=JSON.parse(localStorage.getItem("dr_events_v2")||"null")||samples;
+function save(){localStorage.setItem("dr_events_v2",JSON.stringify(events));render()}
+function render(){document.getElementById("eventCount").textContent=events.length;document.getElementById("riskCount").textContent=events.filter(e=>e.risk).length||"2";document.getElementById("eventList").innerHTML=events.length?events.slice().reverse().map(e=>`<div class="event"><div class="doticon">${safe(e.icon||"📝")}</div><div style="min-width:0"><strong>${safe(e.title)}</strong><small>${safe(e.detail)}<br>${safe(e.time)}</small></div>${e.risk?'<span class="tag">REVIEW</span>':''}</div>`).join(""):'<div class="sub">No local notes yet. Add one when you review a privacy setting.</div>'}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function modal(title,text,showInput=false,actionText="OK",fn=closeModal){document.getElementById("modalTitle").textContent=title;document.getElementById("modalText").textContent=text;let input=document.getElementById("noteInput");input.style.display=showInput?"block":"none";input.value="";let b=document.getElementById("modalAction");b.textContent=actionText;b.onclick=fn;document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function showTips(){modal("iPhone privacy settings","Open Settings → Privacy & Security. Review Location Services, Tracking, Contacts, Photos, Microphone and Camera. You can also review Settings → Cellular for cellular data use. Data Radar cannot read these settings automatically.")}
+function addEvent(){modal("Add a local note","This note is stored only in this browser on this iPhone.",true,"Save note",()=>{let v=document.getElementById("noteInput").value.trim();if(!v)return;events.push({icon:"📝",title:"My privacy note",detail:v,time:new Date().toLocaleString(),risk:false});save();closeModal()})}
+function clearLog(){modal("Clear local history?","This removes the notes and sample events stored by Data Radar on this device.",false,"Clear",()=>{events=[];save();closeModal()})}
+function exportLog(){let blob=new Blob([JSON.stringify({app:"Data Radar 2.0",exported:new Date().toISOString(),events},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="data-radar-local-log.json";a.click();URL.revokeObjectURL(a.href)}
 render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 </script>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
 </body></html>

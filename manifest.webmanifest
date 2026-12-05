@@ -1,12 +1,11 @@
 {
-  "name": "Data Radar",
+  "name": "Data Radar 2.0",
   "short_name": "Data Radar",
-  "description": "A privacy dashboard prototype for exploring app data destinations.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080d19",
-  "theme_color": "#080d19",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
   "icons": [
     {
       "src": "icon-192.png",
