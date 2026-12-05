@@ -1,72 +1,446 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070b16">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Data Radar">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>Data Radar 2.0</title>
-<style>
-:root{color-scheme:dark;--bg:#070b16;--panel:#10182a;--panel2:#0c1323;--line:#24324b;--muted:#91a0ba;--cyan:#42d9ff;--purple:#9b7bff;--green:#4ee0a0;--amber:#ffc66d;--red:#ff7185}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18264b 0%,var(--bg) 55%);color:#eef4ff;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 2px 20px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#173d68,#39236a);display:grid;place-items:center;border:1px solid #3b6b9b;box-shadow:0 0 25px #2b9ed633;font-size:22px}.brand h1{font-size:19px;margin:0;letter-spacing:.4px}.brand small{color:var(--muted);display:block;margin-top:3px;font-size:11px;letter-spacing:1.5px}.pill{font-size:11px;border:1px solid #31506b;color:var(--cyan);border-radius:99px;padding:7px 10px}
-.notice{background:#302413;border:1px solid #73552b;color:#ffd99a;padding:11px 12px;border-radius:12px;font-size:12px;line-height:1.45;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:linear-gradient(160deg,#131e33,#0d1424);border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0}.wide{grid-column:1/-1}.label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.2px}.big{font-size:27px;font-weight:700;margin-top:8px}.sub{font-size:11px;color:var(--muted);margin-top:4px}.cyan{color:var(--cyan)}.purple{color:var(--purple)}.green{color:var(--green)}.amber{color:var(--amber)}
-.radar{height:190px;position:relative;display:grid;place-items:center;overflow:hidden}.ring{position:absolute;border:1px solid #285273;border-radius:50%;width:160px;height:160px;box-shadow:0 0 22px #1cbde51c,inset 0 0 22px #1cbde512}.ring.r2{width:120px;height:120px;border-color:#55418b}.ring.r3{width:80px;height:80px;border-color:#276b83}.core{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#4de4ff,#245b9a 65%,#14223d);box-shadow:0 0 28px #42d9ff88;z-index:1}.dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.d1{top:24px;left:calc(50% + 48px)}.d2{bottom:35px;left:calc(50% - 65px);background:var(--purple);box-shadow:0 0 12px var(--purple)}.d3{top:78px;left:calc(50% - 85px);background:var(--green);box-shadow:0 0 12px var(--green)}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.sectionhead h2{font-size:14px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #34506f;background:#14233a;color:#eaf5ff;border-radius:11px;padding:10px 12px;font-size:12px;font-weight:600}.btn.primary{background:linear-gradient(100deg,#164b70,#392c70);border-color:#4a7eaa}.btn.danger{border-color:#78404c;color:#ffb4bf;background:#281923}
-.event{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #202c42}.event:last-child{border:0}.doticon{width:30px;height:30px;border-radius:10px;background:#182a43;display:grid;place-items:center;flex:none}.event strong{font-size:12px;display:block}.event small{color:var(--muted);font-size:11px;line-height:1.4}.tag{font-size:10px;padding:4px 7px;border-radius:99px;background:#182c3b;color:var(--cyan);margin-left:auto;white-space:nowrap}
-.bar{height:7px;background:#1b2940;border-radius:9px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--cyan),var(--purple));border-radius:9px}
-footer{text-align:center;color:#74839d;font-size:10px;line-height:1.5;margin:20px 8px 0}
-.modal{display:none;position:fixed;inset:0;background:#020611dd;z-index:5;padding:20px;align-items:flex-end}.modal.show{display:flex}.sheet{background:#111c30;border:1px solid #38506f;border-radius:20px;padding:18px;width:100%;max-width:520px;margin:auto}.sheet h3{margin:0 0 10px}.sheet p{color:#b4c2d8;font-size:13px;line-height:1.5}.sheet input{width:100%;background:#091120;color:white;border:1px solid #344763;border-radius:10px;padding:12px;margin:6px 0 12px}
-@media(min-width:650px){body{max-width:680px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}.wide{grid-column:span 4}.half{grid-column:span 2}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Privacy Radar — On-Device Data Flow</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --card: #10182b;
+      --card-border: #1e2b47;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --amber: #f59e0b;
+      --red: #f43f5e;
+      --green: #10b981;
+      --purple: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: calc(env(safe-area-inset-top, 16px) + 12px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 24px);
+      padding-left: 16px;
+      padding-right: 16px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .notice-banner {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge-local {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 4px 0 2px;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .radar-card {
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .radar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .radar-mode-pill {
+      font-size: 11px;
+      color: var(--blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .radar-stage {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 360px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .radar-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 4px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .section-title span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .app-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .app-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .app-chip {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1.5px solid var(--card-border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      min-width: 145px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .app-chip.active {
+      border-color: var(--blue);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .app-chip-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+
+    .app-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .app-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 105px;
+    }
+
+    .app-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-row {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .dot-badge {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .row-sub {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: #0f172a;
+      border: 1px solid #273759;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: env(safe-area-inset-bottom, 8px);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .close-btn {
+      background: #1e293b;
+      border: none;
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .info-box {
+      background: #162038;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 12px 0;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .flow-stream {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.1s linear infinite;
+    }
+  </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">⌁</div><div><h1>DATA RADAR</h1><small>PRIVACY COMMAND CENTER · 2.0</small></div></div><div class="pill">LOCAL MODE</div></header>
-<div class="notice"><b>Demo / device-local dashboard.</b> This web app does not inspect other iPhone apps, capture system network traffic, or block connections. The sample activity below is illustrative. Events you add are saved on this device only.</div>
-<div class="grid">
- <div class="card"><div class="label">Recorded events</div><div class="big cyan" id="eventCount">3</div><div class="sub">Local activity log</div></div>
- <div class="card"><div class="label">Risk indicators</div><div class="big amber" id="riskCount">2</div><div class="sub">Illustrative sample flags</div></div>
- <div class="card half wide"><div class="label">Network overview</div><div class="radar"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"></div><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></div><div class="sub" style="text-align:center">Visual concept only · no live packet capture</div></div>
- <div class="card"><div class="label">Sample app sources</div><div class="big purple">03</div><div class="sub">Illustrative profiles</div></div>
- <div class="card"><div class="label">Protection mode</div><div class="big amber" style="font-size:20px">Preview</div><div class="sub">No system blocking</div></div>
-</div>
-<div class="sectionhead"><h2>Privacy risk analyser</h2><span>Educational checks</span></div>
-<div class="card">
- <div class="event"><div class="doticon">📍</div><div><strong>Location access</strong><small>Review whether each app needs location access, and whether “While Using” is sufficient.</small></div><span class="tag">REVIEW</span></div>
- <div class="event"><div class="doticon">📇</div><div><strong>Contacts permission</strong><small>Only grant contacts access when a feature genuinely requires it.</small></div><span class="tag">REVIEW</span></div>
- <div class="event"><div class="doticon">📊</div><div><strong>Tracking & analytics</strong><small>Review App Tracking Transparency choices and each app’s privacy details.</small></div><span class="tag">INFO</span></div>
- <div class="actions" style="margin-top:12px"><button class="btn primary" onclick="showTips()">View iPhone privacy settings</button></div>
-</div>
-<div class="sectionhead"><h2>Local event history</h2><span id="lastUpdated">Saved on this device</span></div>
-<div class="card" id="eventList"></div>
-<div class="actions" style="margin-top:12px"><button class="btn primary" onclick="addEvent()">＋ Add a local note</button><button class="btn" onclick="exportLog()">Export log</button><button class="btn danger" onclick="clearLog()">Clear log</button></div>
-<div class="sectionhead"><h2>Data usage</h2><span>Not available to this web app</span></div>
-<div class="card"><div class="label">iOS cellular / Wi-Fi usage</div><div class="sub" style="margin-top:8px">Safari web apps cannot read total iPhone data usage. Check Settings → Cellular for per-app cellular usage.</div><div class="bar"><i style="width:36%"></i></div><div class="sub">Illustrative visual only — not a measured usage figure.</div></div>
-<footer>DATA RADAR 2.0 · Privacy starts with visibility.<br>Local notes stay in this browser's storage. No server account is used.</footer>
-<div class="modal" id="modal"><div class="sheet"><h3 id="modalTitle">Information</h3><p id="modalText"></p><input id="noteInput" placeholder="Write a short local note" style="display:none"><div class="actions"><button class="btn primary" id="modalAction">OK</button><button class="btn" onclick="closeModal()">Close</button></div></div></div>
-<script>
-const samples=[
- {icon:"📍",title:"Location permission reminder",detail:"Sample reminder: review an app's location permission in iPhone Settings.",time:"Example"},
- {icon:"📊",title:"Tracking choice reminder",detail:"Sample reminder: review tracking permission under Privacy & Security.",time:"Example"},
- {icon:"📇",title:"Contacts access reminder",detail:"Sample reminder: check whether an app still needs contacts access.",time:"Example"}
-];
-let events=JSON.parse(localStorage.getItem("dr_events_v2")||"null")||samples;
-function save(){localStorage.setItem("dr_events_v2",JSON.stringify(events));render()}
-function render(){document.getElementById("eventCount").textContent=events.length;document.getElementById("riskCount").textContent=events.filter(e=>e.risk).length||"2";document.getElementById("eventList").innerHTML=events.length?events.slice().reverse().map(e=>`<div class="event"><div class="doticon">${safe(e.icon||"📝")}</div><div style="min-width:0"><strong>${safe(e.title)}</strong><small>${safe(e.detail)}<br>${safe(e.time)}</small></div>${e.risk?'<span class="tag">REVIEW</span>':''}</div>`).join(""):'<div class="sub">No local notes yet. Add one when you review a privacy setting.</div>'}
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function modal(title,text,showInput=false,actionText="OK",fn=closeModal){document.getElementById("modalTitle").textContent=title;document.getElementById("modalText").textContent=text;let input=document.getElementById("noteInput");input.style.display=showInput?"block":"none";input.value="";let b=document.getElementById("modalAction");b.textContent=actionText;b.onclick=fn;document.getElementById("modal").classList.add("show")}
-function closeModal(){document.getElementById("modal").classList.remove("show")}
-function showTips(){modal("iPhone privacy settings","Open Settings → Privacy & Security. Review Location Services, Tracking, Contacts, Photos, Microphone and Camera. You can also review Settings → Cellular for cellular data use. Data Radar cannot read these settings automatically.")}
-function addEvent(){modal("Add a local note","This note is stored only in this browser on this iPhone.",true,"Save note",()=>{let v=document.getElementById("noteInput").value.trim();if(!v)return;events.push({icon:"📝",title:"My privacy note",detail:v,time:new Date().toLocaleString(),risk:false});save();closeModal()})}
-function clearLog(){modal("Clear local history?","This removes the notes and sample events stored by Data Radar on this device.",false,"Clear",()=>{events=[];save();closeModal()})}
-function exportLog(){let blob=new Blob([JSON.stringify({app:"Data Radar 2.0",exported:new Date().toISOString(),events},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="data-radar-local-log.json";a.click();URL.revokeObjectURL(a.href)}
-render();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
-</script>
-</body></html>
+  <div class="container">
+    <div class="notice-banner">
+      <span><strong>100% On-Device:</strong> Files &amp; data stay in your browser.</span>
+      <span class="badge-local" id="dataSourceBadge">Sample Mode</span>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-primary" id="importBtn">
+        <span>Import iPhone Report (.ndjson)</span>
+      </button>
+      <button class="btn" id="howToBtn">
+        <span>How to Export</span>
+      </button>
+      <input type="file" id="ndjsonInput" accept=".ndjson,.json,.txt,application/json,text/plain" hidden />
+    </div>
+
+    <div class="stats-grid">
+      <div class="card">
+        <div class="card-label">Destinations</div>
+        <div class="stat-value" style="color: var(--blue);" id="statDestinations">0</div>
+        <div class="stat-sub">Companies receiving data</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Tracking Flags</div>
+        <div class="stat-value" style="color: var(--amber);" id="statTrackers">0</div>
+        <div class="stat-sub">Cross-app / ad trackers</div>
+      </div>
+    </div>
+
+    <div class="card radar-card">
+      <div class="radar-header">
+        <div class="card-label">DATA FLOW RADAR</div>
+        <div class="radar-mode-pill" id="selectedAppLabel">All Apps</div>
+      </div>
+      <svg id="radarSvg" class="radar-stage" viewBox="0 0 360 360"></svg>
+      <div class="radar-hint">
+        Arrows point from your device/app to destination companies. Tap any node for details.
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Apps on Device</h2>
+      <span>Tap an app to inspect</span>
+    </div>
+    <div class="app-strip" id="appStrip"></div>
+
+    <div class="section-title">
+      <h2 id="breakdownHeading">Information Taken &amp; Destinations</h2>
+      <span id="breakdownCount"></span>
+    </div>
+    <div class="detail-list" id="detailList"></div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <strong id="modalTitle" style="font-size: 16px;">Details</strong>
+        <button class="close-btn" id="closeModalBtn">x</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
